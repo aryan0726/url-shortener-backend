@@ -33,6 +33,16 @@ public class JwtTokenProvider {
                 .signWith(getSigningKey())
                 .compact();
     }
+    public String getEmailFromToken(String token) {
+
+        Claims claims = Jwts.parser()
+                .verifyWith(getSigningKey())
+                .build()
+                .parseSignedClaims(token)
+                .getPayload();
+
+        return claims.get("email", String.class);
+    }
 
     public String generateRefreshToken(Long userId) {
         Date now = new Date();
